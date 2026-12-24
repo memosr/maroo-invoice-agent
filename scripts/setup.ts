@@ -4,7 +4,7 @@
 // Env (optional):
 //   MAROO_PAYEE          payee to approve              (default: the owner's address)
 //   MAROO_VAULT_BALANCE  top the vault up to, tOKRW    (default 20)
-//   MAROO_AGENT_GAS      top the agent up to, tOKRW    (default 10)
+//   MAROO_AGENT_GAS      top the agent up to, tOKRW    (default 20)
 //   MAROO_FEE_CAP_OKRW   max total fees for this run   (default 10)
 import { artifacts, network } from "hardhat";
 import { encodeFunctionData, getAddress, parseEther, type Address } from "viem";
@@ -46,7 +46,7 @@ await runScript(async () => {
     await sendGuarded(ctx, { label: `send ${formatOKRW(value)} to ${label}`, to, data: "0x", value });
   }
   await topUp("vault", deployment.vault, parseEther(process.env.MAROO_VAULT_BALANCE ?? "20"));
-  await topUp("agent", deployment.agent, parseEther(process.env.MAROO_AGENT_GAS ?? "10"));
+  await topUp("agent", deployment.agent, parseEther(process.env.MAROO_AGENT_GAS ?? "20"));
 
   console.log(`Total fees ${formatOKRW(budget.spentWei)}`);
   console.log("Next: npm run try:rules");

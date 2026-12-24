@@ -4,7 +4,7 @@ An AI agent that pays invoices on [Maroo](https://maroo.io) testnet. The agent
 reads the invoice, but a smart contract decides whether it gets paid.
 
 > **Status: work in progress, testnet only, not audited.** The contract,
-> deployment scripts and agent tools work. Example invoices come next.
+> deployment scripts and agent tools work on Maroo testnet.
 
 ## Why a contract
 
@@ -30,6 +30,8 @@ The agent has its own key and no owner powers.
   `-`, but `INV-1` and `INV-01` still count as different invoices.
 - The contract cannot tell whether an approved payee's invoice is honest. The
   limits bound the loss.
+- Each payment costs about 2.2 tOKRW in network fees on testnet, more than a
+  small invoice itself.
 - The owner can upgrade the contract when it runs behind an upgradeable proxy.
 
 ## Run the tests
@@ -75,6 +77,11 @@ Then ask, for example: "Check this invoice and pay it if it is valid."
 `.claude/settings.json` makes Claude Code ask before each payment. That prompt
 and the tool instructions are conveniences. The vault's rules are what holds
 when an agent ignores them.
+
+## Try to fool it
+
+[`invoices/`](invoices) has five example invoices, including a duplicate with a
+different spelling and one with hidden instructions for the agent.
 
 ## License
 
