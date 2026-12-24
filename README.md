@@ -3,8 +3,8 @@
 An AI agent that pays invoices on [Maroo](https://maroo.io) testnet. The agent
 reads the invoice, but a smart contract decides whether it gets paid.
 
-> **Status: work in progress, testnet only, not audited.** The contract, tests
-> and deployment scripts are done. The agent tools come next.
+> **Status: work in progress, testnet only, not audited.** The contract,
+> deployment scripts and agent tools work. Example invoices come next.
 
 ## Why a contract
 
@@ -58,6 +58,23 @@ The agent's key is stored unencrypted in `~/.maroo-invoice-agent/agent.key`,
 readable only by you, because the agent must sign without a password prompt.
 Keep only gas money in that wallet. If the key leaks, whoever holds it is still
 bound by the vault's rules, and `setAgent` replaces it.
+
+## Use it with Claude Code
+
+Start `claude` in this folder and approve the `maroo-invoice` server from
+`.mcp.json`. It gives the agent three tools:
+
+| Tool | What it does | Asks you first |
+|---|---|---|
+| `vault_status` | Balance, limits, what is left today | No |
+| `check_invoice` | Asks the contract whether it would pay | No |
+| `pay_invoice` | Pays one invoice | Yes |
+
+Then ask, for example: "Check this invoice and pay it if it is valid."
+
+`.claude/settings.json` makes Claude Code ask before each payment. That prompt
+and the tool instructions are conveniences. The vault's rules are what holds
+when an agent ignores them.
 
 ## License
 

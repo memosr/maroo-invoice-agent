@@ -17,6 +17,8 @@ type Clients = {
   budget: FeeBudget;
   /** Extra error ABI (e.g. your contract's custom errors) for readable reverts. */
   errorAbi?: readonly unknown[];
+  /** Progress output. The MCP server must keep stdout free for the protocol. */
+  log?: (message: string) => void;
 };
 
 /** Gas estimates on Maroo can be tight around PCL checks: add 30% headroom. */
@@ -31,7 +33,7 @@ const GAS_BUFFER_PERCENT = 130n;
  *  4. Throw if the transaction reverted on chain.
  */
 export async function sendGuarded(
-  { publicClient, walletClient, budget, errorAbi = [] }: Clients,
+  { publicClient, walletClient, budget, errorAbi = [], log = console.log }: Clients,
   request: TxRequest,
 ): Promise<TransactionReceipt> {
   const account = walletClient.account;
@@ -76,11 +78,11 @@ export async function sendGuarded(
     budget.release(reserved);
     throw error;
   }
-  console.log(`[${request.label}] sent ${hash}`);
+  log(`[${request.label}] sent ${hash}`);
 
   const receipt = await publicClient.waitForTransactionReceipt({ hash, timeout: 120_000 });
   const fee = budget.settle(reserved, receipt);
-  console.log(`[${request.label}] ${receipt.status} in block ${receipt.blockNumber}, fee ${formatOKRW(fee)}`);
+  log(`[${request.label}] ${receipt.status} in block ${receipt.blockNumber}, fee ${formatOKRW(fee)}`);
 
   if (receipt.status !== "success") {
     throw new Error(`[${request.label}] transaction ${hash} reverted on chain (fee was still charged).`);

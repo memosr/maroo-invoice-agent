@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": ["mcp__maroo-invoice__vault_status", "mcp__maroo-invoice__check_invoice"],
+    "ask": ["mcp__maroo-invoice__pay_invoice"],
+    "deny": ["Read(~/.maroo-invoice-agent/**)"]
+  }
+}
