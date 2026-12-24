@@ -12,5 +12,6 @@ export const MAROO_TESTNET = {
   chainId: id,
   rpcUrl: rpcUrls.default.http[0],
   explorerUrl: blockExplorers.default.url,
+  explorerApiUrl: blockExplorers.default.apiUrl,
   chain: defineChain({ id, name, nativeCurrency, rpcUrls, blockExplorers, testnet: true }),
 } as const;

@@ -15,7 +15,8 @@
     "agent:create": "hardhat run scripts/create-agent.ts",
     "deploy": "hardhat --build-profile production run scripts/deploy.ts --network marooTestnet",
     "setup": "hardhat run scripts/setup.ts --network marooTestnet",
-    "try:rules": "hardhat run scripts/try-rules.ts"
+    "try:rules": "hardhat run scripts/try-rules.ts",
+    "verify": "hardhat --build-profile production run scripts/verify.ts --network marooTestnet"
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "^2.6.0",

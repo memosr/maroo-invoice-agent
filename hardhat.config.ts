@@ -34,4 +34,16 @@ export default defineConfig({
       accounts: [configVariable("MAROO_PRIVATE_KEY")],
     },
   },
+  chainDescriptors: {
+    [MAROO_TESTNET.chainId]: {
+      name: "Maroo Testnet",
+      blockExplorers: {
+        blockscout: {
+          name: "Maroo Blockscout",
+          url: MAROO_TESTNET.explorerUrl,
+          apiUrl: MAROO_TESTNET.explorerApiUrl,
+        },
+      },
+    },
+  },
 });
