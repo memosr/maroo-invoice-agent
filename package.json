@@ -1,6 +1,6 @@
 {
   "name": "maroo-invoice-agent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "AI agent that pays invoices on Maroo testnet, with spending rules enforced by a smart contract",
   "private": true,
   "type": "module",
@@ -11,7 +11,11 @@
   "scripts": {
     "build": "hardhat build",
     "test": "hardhat test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "agent:create": "hardhat run scripts/create-agent.ts",
+    "deploy": "hardhat --build-profile production run scripts/deploy.ts --network marooTestnet",
+    "setup": "hardhat run scripts/setup.ts --network marooTestnet",
+    "try:rules": "hardhat run scripts/try-rules.ts"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-ignition": "^3.1.11",

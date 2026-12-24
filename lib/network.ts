@@ -1,22 +1,16 @@
 import { marooTestnet } from "@maroo-chain/viem";
+import { defineChain } from "viem";
 
 /**
- * Single source of truth for Maroo testnet constants, derived from the
- * official `@maroo-chain/viem` chain definition so they cannot drift.
+ * Maroo testnet constants, taken from the official `@maroo-chain/viem` chain
+ * definition so they cannot drift. Rebuilt with `defineChain` because the
+ * package's chain type does not match the current viem `Chain` type.
  */
-export const MAROO_TESTNET = {
-  chainId: marooTestnet.id,
-  rpcUrl: marooTestnet.rpcUrls.default.http[0],
-  explorerUrl: marooTestnet.blockExplorers.default.url,
-  explorerApiUrl: marooTestnet.blockExplorers.default.apiUrl,
-  chain: marooTestnet,
-} as const;
+const { id, name, nativeCurrency, rpcUrls, blockExplorers } = marooTestnet;
 
-/** Maroo precompile addresses (verified on testnet in maroo-hardhat-starter). */
-export const PRECOMPILES = {
-  OKRW: "0x1000000000000000000000000000000000000001",
-  PCL: "0x1000000000000000000000000000000000000005",
-  EAS: "0x1000000000000000000000000000000000000009",
-  AGENT: "0x100000000000000000000000000000000000000A",
-  PRIVACY: "0x100000000000000000000000000000000000000B",
+export const MAROO_TESTNET = {
+  chainId: id,
+  rpcUrl: rpcUrls.default.http[0],
+  explorerUrl: blockExplorers.default.url,
+  chain: defineChain({ id, name, nativeCurrency, rpcUrls, blockExplorers, testnet: true }),
 } as const;

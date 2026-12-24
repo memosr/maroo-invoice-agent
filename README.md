@@ -3,8 +3,8 @@
 An AI agent that pays invoices on [Maroo](https://maroo.io) testnet. The agent
 reads the invoice, but a smart contract decides whether it gets paid.
 
-> **Status: work in progress, testnet only, not audited.** The contract and its
-> tests are done. Deployment and the agent tools come next.
+> **Status: work in progress, testnet only, not audited.** The contract, tests
+> and deployment scripts are done. The agent tools come next.
 
 ## Why a contract
 
@@ -40,6 +40,24 @@ Needs Node.js 22.12 or newer.
 npm install
 npm test
 ```
+
+## Deploy on Maroo testnet
+
+The owner's key stays in Hardhat's encrypted keystore
+(`npx hardhat keystore set MAROO_PRIVATE_KEY`). Get tOKRW from the
+[faucet](https://faucet.maroo.io).
+
+```bash
+npm run agent:create   # the agent's own wallet, prints only its address
+npm run deploy         # InvoiceVault behind a PCL proxy
+npm run setup          # approve a payee, fund the vault and the agent
+npm run try:rules      # pay one invoice, then try to break every rule
+```
+
+The agent's key is stored unencrypted in `~/.maroo-invoice-agent/agent.key`,
+readable only by you, because the agent must sign without a password prompt.
+Keep only gas money in that wallet. If the key leaks, whoever holds it is still
+bound by the vault's rules, and `setAgent` replaces it.
 
 ## License
 
